@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $k\\ge 1$ and every integer $n\\ge 0$",
+      "id": "degree-and-weight",
+      "lean_fragment": "∀ k n : ℕ, 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A partition of $n$ is a weakly decreasing list $\\lambda=(\\lambda_1,\\ldots,\\lambda_\\ell)$ of positive integers summing to $n$. Its length is $\\ell$. The empty list is the unique partition of $0$.",
+      "id": "partitions-of-fixed-weight",
+      "lean_fragment": "def ballantinePartitionAtLeast (k n : ℕ) (parts : List ℕ) : Prop :=\n  parts.Pairwise (fun a b => b ≤ a) ∧\n    0 ∉ parts ∧ parts.sum = n ∧ k ≤ parts.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the partitions of $n$ with length at least $k$",
+      "id": "inclusive-length-domain",
+      "lean_fragment": "ballantinePartitionAtLeast k n left →\n      ballantinePartitionAtLeast k n right →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parts of $\\operatorname{pre}_k(\\lambda)$ are the products $\\lambda_{i_1}\\cdots\\lambda_{i_k}$ over all choices $1\\le i_1<\\cdots<i_k\\le\\ell$. Each choice of positions contributes one part. Equal products are retained with multiplicity, and equality of image partitions means equality of their multisets of parts.",
+      "id": "position-products-and-multiplicity",
+      "lean_fragment": "private def ballantinePositionalProducts : List ℕ → ℕ → List ℕ\n  | _, 0 => [1]\n  | [], _ + 1 => []\n  | a :: parts, k + 1 =>\n      (ballantinePositionalProducts parts k).map (fun p => a * p) ++ ballantinePositionalProducts parts (k + 1)\n\n/-- One part per positional choice, with repeated product values retained. -/\ndef ballantineElementaryImage (k : ℕ) (parts : List ℕ) : Multiset ℕ :=\n  (ballantinePositionalProducts parts k : Multiset ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus, if two such partitions $\\lambda$ and $\\mu$ have the same image partition, then $\\lambda=\\mu$.",
+      "id": "injectivity-on-the-full-domain",
+      "lean_fragment": "ballantineElementaryImage k left = ballantineElementaryImage k right →\n      left = right",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e7267713605edeb4e1f1017823812e5f033e0d1c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the full v3 conjecture, including partitions whose length equals the degree. In that boundary case, (9, 2, 2) and (6, 6, 1) are distinct partitions of 13 with the same image (36).",
+      "credit": "Cristina Ballantine, George Beck, Mircea Merca and Bruce E. Sagan state the v3 conjecture. They credit prior work by Ballantine, Beck and Merca. Lean4Human issue 69 records the arithmetic counterexample.",
+      "motivation": "Ask whether the positional products of a fixed degree determine an integer partition of known weight.",
+      "statement": "For every integer $k\\ge 1$ and every integer $n\\ge 0$, the map $\\operatorname{pre}_k$ is injective on the partitions of $n$ with length at least $k$. Thus, if two such partitions $\\lambda$ and $\\mu$ have the same image partition, then $\\lambda=\\mu$.",
+      "title": "Injectivity of the elementary symmetric partition map"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化了 v3 猜想的完整范围，包含长度恰等于次数的分拆。在该边界上，权重同为 13 的不同分拆 (9, 2, 2) 和 (6, 6, 1) 的像同为 (36)。",
+      "credit": "Cristina Ballantine、George Beck、Mircea Merca 和 Bruce E. Sagan 合著的 v3 论文提出该表述，原文将先行工作归功于前三位作者。Lean4Human issue 69 记录了算术反例。",
+      "motivation": "给定整数分拆的权重，考察由固定次数的位置乘积及其重数能否恢复该分拆。",
+      "statement": "对每个整数 $k\\ge 1$ 和每个整数 $n\\ge 0$，映射 $\\operatorname{pre}_k$ 在 $n$ 的所有长度至少为 $k$ 的分拆上是单射。也就是说，若这类分拆 $\\lambda$ 和 $\\mu$ 的像相同，则 $\\lambda=\\mu$。",
+      "title": "初等对称分拆映射的单射性"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-165756-8054-ElementarySymmetricPartitionMapInjectivity",
+  "review_scope": {
+    "boundary_cases": "n 为零时无足长输入，k 为一时保存各单个部件，长度正好等于 k 时仅一个全选组合。",
+    "correspondence": {
+      "conclusion": "两个规范分拆列表相等，精确表达同一权重和次数下的注入性。",
+      "correspondence": "位置乘积与论文单项逐项对应，多重集等价于排序后的像分拆。目标保留全部量词及原文包容长度界。",
+      "definitions": "ballantinePartitionAtLeast 约束弱递减正部件、固定总和和最小长度。ballantinePositionalProducts 枚举每个位置组合的乘积，ballantineElementaryImage 将列表作为保留重数的多重集。",
+      "hypotheses": "wishpool_target_prop 要求 1 ≤ k，两份输入均满足同一 k、n 下的 ballantinePartitionAtLeast，并且 ballantineElementaryImage 的像相等。",
+      "reviewer": "site-review-xH-t_wLej9KZTor1XgJgVZue7RUh7cavS1Jx8uVQ13E",
+      "scope": "只登记固定 v3 猜想 1，v1 猜想 2 和 3 是先行引文，权重十三的碰撞在 v3 所含的等长边界。",
+      "source_statement": "arXiv 2409.11268v3 第一节猜想 1，要求每个正次数、每个非负权重的固定权重映射为单射。"
+    },
+    "dependencies": "冻结文件导入 Mathlib，借助 List、自然数运算与 Multiset 表述封闭命题。等长反例另以手算和组合枚举核对。",
+    "domains": "k 和 n 为自然数，且 k 至少为一。输入是同权重、长度至少为 k 的规范列表。",
+    "nonvacuity": "次数 3、权重 13 时，(9, 2, 2) 与 (6, 6, 1) 均合法且不同，唯一位置组合的乘积同为 36。静态算术即给出原文全称命题的反例。",
+    "preparer": "site-publication-e7267713605edeb4e1f1017823812e5f033e0d1c",
+    "reviewer": "site-review-xH-t_wLej9KZTor1XgJgVZue7RUh7cavS1Jx8uVQ13E",
+    "source_sha256": "e1d22cf7c5cbd89afd8a1a5ae9d0c515e476717b457f43c3f6dd782f4f3fdcd0",
+    "target_digest": "ef2bd1a49063fa6bf453522ead901990f63eedd83e1cff9657ac4d39c4615475"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cristina Ballantine",
+      "George Beck",
+      "Mircea Merca",
+      "Bruce E. Sagan"
+    ],
+    "locator": "Elementary symmetric partitions, arXiv 2409.11268v3, Section 1, Conjecture 1.",
+    "path": "README.md",
+    "prior_credit": "The four authors state this formulation. They credit the earlier work of Cristina Ballantine, George Beck and Mircea Merca, whose two related conjectures appear in Section 4 of arXiv 2408.13346v1. Lean4Human problems issue 69 records the counterexample from independent source review.",
+    "revision": "e7267713605edeb4e1f1017823812e5f033e0d1c",
+    "sha256": "e1d22cf7c5cbd89afd8a1a5ae9d0c515e476717b457f43c3f6dd782f4f3fdcd0"
+  },
+  "source_digest": "e1d22cf7c5cbd89afd8a1a5ae9d0c515e476717b457f43c3f6dd782f4f3fdcd0",
+  "sources": {
+    "README.md": {
+      "sha256": "e1d22cf7c5cbd89afd8a1a5ae9d0c515e476717b457f43c3f6dd782f4f3fdcd0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The products from choosing exactly the given number of distinct positions. -/\nprivate def ballantinePositionalProducts : List ℕ → ℕ → List ℕ\n  | _, 0 => [1]\n  | [], _ + 1 => []\n  | a :: parts, k + 1 =>\n      (ballantinePositionalProducts parts k).map (fun p => a * p) ++ ballantinePositionalProducts parts (k + 1)\n\n/-- One part per positional choice, with repeated product values retained. -/\ndef ballantineElementaryImage (k : ℕ) (parts : List ℕ) : Multiset ℕ :=\n  (ballantinePositionalProducts parts k : Multiset ℕ)\n\n/-- A partition of weight `n` with at least `k` parts, in decreasing order. -/\ndef ballantinePartitionAtLeast (k n : ℕ) (parts : List ℕ) : Prop :=\n  parts.Pairwise (fun a b => b ≤ a) ∧\n    0 ∉ parts ∧ parts.sum = n ∧ k ≤ parts.length\n\n/-- Ballantine, Beck, Merca and Sagan, arXiv:2409.11268v3, §1, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k n : ℕ, 1 ≤ k →\n    ∀ left right : List ℕ,\n      ballantinePartitionAtLeast k n left →\n      ballantinePartitionAtLeast k n right →\n      ballantineElementaryImage k left = ballantineElementaryImage k right →\n      left = right\n",
+    "state": "preparing",
+    "target_digest": "ef2bd1a49063fa6bf453522ead901990f63eedd83e1cff9657ac4d39c4615475"
+  },
+  "target_id": "proposition"
+}

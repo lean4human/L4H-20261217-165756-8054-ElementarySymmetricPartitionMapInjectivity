@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ef2bd1a49063fa6bf453522ead901990f63eedd83e1cff9657ac4d39c4615475",
-      "source": {
-        "revision": "e7267713605edeb4e1f1017823812e5f033e0d1c",
-        "path": "README.md",
-        "sha256": "e1d22cf7c5cbd89afd8a1a5ae9d0c515e476717b457f43c3f6dd782f4f3fdcd0",
-        "authors": [
-          "Cristina Ballantine",
-          "George Beck",
-          "Mircea Merca",
-          "Bruce E. Sagan"
-        ],
-        "locator": "Elementary symmetric partitions, arXiv 2409.11268v3, Section 1, Conjecture 1.",
-        "prior_credit": "The four authors state this formulation. They credit the earlier work of Cristina Ballantine, George Beck and Mircea Merca, whose two related conjectures appear in Section 4 of arXiv 2408.13346v1. Lean4Human problems issue 69 records the counterexample from independent source review."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $k\\ge 1$ and every integer $n\\ge 0$, the map $\\operatorname{pre}_k$ is injective on the partitions of $n$ with length at least $k$. Thus, if two such partitions $\\lambda$ and $\\mu$ have the same image partition, then $\\lambda=\\mu$.",
@@ -38,7 +23,46 @@
           "title": "初等对称分拆映射的单射性",
           "value": "这一版本询问已知权重的分拆能否由固定个数部件的全部乘积及其重数唯一确定。形式化长度下界后，可以直接核验分拆长度恰好等于次数的情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n 为零时无足长输入，k 为一时保存各单个部件，长度正好等于 k 时仅一个全选组合。",
+        "correspondence": {
+          "conclusion": "两个规范分拆列表相等，精确表达同一权重和次数下的注入性。",
+          "correspondence": "位置乘积与论文单项逐项对应，多重集等价于排序后的像分拆。目标保留全部量词及原文包容长度界。",
+          "definitions": "ballantinePartitionAtLeast 约束弱递减正部件、固定总和和最小长度。ballantinePositionalProducts 枚举每个位置组合的乘积，ballantineElementaryImage 将列表作为保留重数的多重集。",
+          "hypotheses": "wishpool_target_prop 要求 1 ≤ k，两份输入均满足同一 k、n 下的 ballantinePartitionAtLeast，并且 ballantineElementaryImage 的像相等。",
+          "reviewer": "site-review-xH-t_wLej9KZTor1XgJgVZue7RUh7cavS1Jx8uVQ13E",
+          "scope": "只登记固定 v3 猜想 1，v1 猜想 2 和 3 是先行引文，权重十三的碰撞在 v3 所含的等长边界。",
+          "source_statement": "arXiv 2409.11268v3 第一节猜想 1，要求每个正次数、每个非负权重的固定权重映射为单射。"
+        },
+        "dependencies": "冻结文件导入 Mathlib，借助 List、自然数运算与 Multiset 表述封闭命题。等长反例另以手算和组合枚举核对。",
+        "domains": "k 和 n 为自然数，且 k 至少为一。输入是同权重、长度至少为 k 的规范列表。",
+        "evidence": {
+          "audit_sha256": "9471913d7f6c925b349cf09f4fad07f32394bbae6cb5e66680c7775f87df2da9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b9aa511cacead807be545b2d2a86c9034b68570c61b12be857f3b7fb69642c89"
+        },
+        "nonvacuity": "次数 3、权重 13 时，(9, 2, 2) 与 (6, 6, 1) 均合法且不同，唯一位置组合的乘积同为 36。静态算术即给出原文全称命题的反例。",
+        "preparer": "site-publication-e7267713605edeb4e1f1017823812e5f033e0d1c",
+        "reviewer": "site-review-xH-t_wLej9KZTor1XgJgVZue7RUh7cavS1Jx8uVQ13E",
+        "source_sha256": "e1d22cf7c5cbd89afd8a1a5ae9d0c515e476717b457f43c3f6dd782f4f3fdcd0",
+        "target_digest": "ef2bd1a49063fa6bf453522ead901990f63eedd83e1cff9657ac4d39c4615475"
+      },
+      "source": {
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca",
+          "Bruce E. Sagan"
+        ],
+        "locator": "Elementary symmetric partitions, arXiv 2409.11268v3, Section 1, Conjecture 1.",
+        "path": "README.md",
+        "prior_credit": "The four authors state this formulation. They credit the earlier work of Cristina Ballantine, George Beck and Mircea Merca, whose two related conjectures appear in Section 4 of arXiv 2408.13346v1. Lean4Human problems issue 69 records the counterexample from independent source review.",
+        "revision": "e7267713605edeb4e1f1017823812e5f033e0d1c",
+        "sha256": "e1d22cf7c5cbd89afd8a1a5ae9d0c515e476717b457f43c3f6dd782f4f3fdcd0"
+      },
+      "state": "ready",
+      "target_digest": "ef2bd1a49063fa6bf453522ead901990f63eedd83e1cff9657ac4d39c4615475"
     }
   }
 }

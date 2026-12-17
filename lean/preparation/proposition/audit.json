@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "固定权重零也在量词内。次数至少为一，此时没有符合长度条件的输入。",
+      "clause": "degree-and-weight",
+      "conclusion": "对每组满足范围的次数和权重，目标都要求该定义域上的像能够决定输入。",
+      "definitions": "k 是所选位置的个数，n 是两份输入分拆共同的总权重。",
+      "dependencies": "自然数、次序和全称量词由 Lean 基础层提供，经 Mathlib 导入可见。",
+      "hypotheses": "wishpool_target_prop 先约束 1 ≤ k，再对同一 k、n 的两份列表施加 ballantinePartitionAtLeast。",
+      "nonvacuity": "次数一和正权重已有合法输入，次数三和权重十三也有两份不同合法输入。",
+      "quantifiers": "这里的 k 和 n 任取自然数，另以一小于等于 k 精确表达正次数下界。",
+      "scope_and_credit": "本条对应四人合著的固定 v3 第一节猜想一，并保留其 BBM24 署引。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零权重下唯一普通分拆为空列表，之后依据正次数下界排除空列表。",
+      "clause": "partitions-of-fixed-weight",
+      "conclusion": "固定弱递减代表使同一个整数分拆具有唯一列表，输入相等可用列表相等表达。",
+      "definitions": "ballantinePartitionAtLeast 以 List.Pairwise (fun a b => b ≤ a) 规定弱递减，并以 0 ∉ parts 与 parts.sum = n 表达正性和固定权重。",
+      "dependencies": "列表 Pairwise、成员关系、求和和长度来自 Lean 列表类型及其标准接口。",
+      "hypotheses": "两份列表各须弱递减、无零、总和等于共同权重，且达到次数长度下界。",
+      "nonvacuity": "权重十三的两份反例列表含重复部件，仍各自符合正性、次序与总和要求。",
+      "quantifiers": "定义分别应用于两个任取列表，并用同一组自然数次数和权重参数。",
+      "scope_and_credit": "分拆及零权重的约定见 v3 第一节。两份列表共用一个权重体现固定权重的定义域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度等于次数满足假设，长度小于次数的输入在该次单射命题定义域之外。",
+      "clause": "inclusive-length-domain",
+      "conclusion": "目标覆盖整个固定权重定义域，其中包含恰好选取列表所有位置的边界。",
+      "definitions": "ballantinePartitionAtLeast 的最后一个合取项是 k ≤ parts.length。",
+      "dependencies": "长度比较使用 List.length 和自然数序，两个定义域假设均直接调用冻结文件的 ballantinePartitionAtLeast。",
+      "hypotheses": "两个定义域假设均要求长度大于等于次数，两个列表可以有不同长度。",
+      "nonvacuity": "两份长度三的权重十三分拆直接进入次数三实例，给出实际的边界输入。",
+      "quantifiers": "任意同权重输入的长度分别与同一个次数比较，量词覆盖所有达到下界的分拆。",
+      "scope_and_credit": "v3 第一节的包容下界与 BBM24 v1 猜想三的严格长度界有实质范围差异。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "选零个位置的单位乘积支撑递归，空列表无法选出正数个位置。合法输入长度等于次数时恰有一个组合。",
+      "clause": "position-products-and-multiplicity",
+      "conclusion": "多重集比较忽略排列顺序并保留重数，与正部件排序所得的像分拆相等一致。",
+      "definitions": "ballantinePositionalProducts 将位置组合按选入或略过首位置划分，拼接保留每个选择的贡献。ballantineElementaryImage 将结果列表作为多重集。",
+      "dependencies": "依赖列表递归、map、拼接和自然数乘法，并用 Mathlib 的 Multiset 表示像。",
+      "hypotheses": "原文的像定义要求列表有足够位置。有效分拆的正部件保证像中每个乘积为正。",
+      "nonvacuity": "原文示例重复保留两个三和两个二。反例两份列表各生成只含三十六的像。",
+      "quantifiers": "递归覆盖任意输入列表和自然数次数，正文命题只使用达到长度下界的输入。",
+      "scope_and_credit": "乘积规则及重复值见 v3 第一节的定义与例子。冻结文件以多重集表达排序像分拆的相等性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "次数零由 1 ≤ k 排除。权重零时定义域为空。次数一时像给出原分拆各部件。长度等于次数时每份输入产生一个乘积。",
+      "clause": "injectivity-on-the-full-domain",
+      "conclusion": "wishpool_target_prop 的末两行表达同像蕴含输入相等，完整保留原文所主张的单射性。对该主张的真值另有等长算术反例。",
+      "definitions": "ballantineElementaryImage 的多重集等式表达像相等，末尾等式比较弱递减的规范列表。",
+      "dependencies": "封闭陈述使用自然数、List 和 Multiset。反例的长度、权重、顺序和乘积在本次静态复核中逐项核算。",
+      "hypotheses": "相同权重、正性、次序、每份输入的长度界与同像条件全部保留。",
+      "nonvacuity": "次数 3、权重 13 的 (9, 2, 2) 与 (6, 6, 1) 都满足定义域条件，各自产生单部件像 (36)，而两输入不同。",
+      "quantifiers": "先取任意次数与权重，再对该定义域内任意两份分拆使用同像蕴含相等。",
+      "scope_and_credit": "归属采用四人合著的 v3 表述并记录前三位作者的相关先行工作。反例由导入 issue 记录。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b9aa511cacead807be545b2d2a86c9034b68570c61b12be857f3b7fb69642c89",
+  "repository": "lean4human/L4H-20261217-165756-8054-ElementarySymmetricPartitionMapInjectivity",
+  "reviewer_operation": "site-review-xH-t_wLej9KZTor1XgJgVZue7RUh7cavS1Jx8uVQ13E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "arXiv 2409.11268v3 第一节猜想 1（#Thmtheorem1）的正次数与非负权重量词、固定权重分拆定义（#S1.p1.1、#S1.p1.3）、包容长度界（#S1.Ex5.m1）、逐位置乘积及重复值（#S1.Ex10.m1、#S1.p3.3、#S1.Ex13.m1）、同像蕴含输入相等，均与冻结书稿及 Target.lean 所引片段对应。多重集保留重数，像的相等性等价于排序后的像分拆相等。零权重、一次及长度恰等于次数均得到覆盖。v3 是本题原始猜想。arXiv 2408.13346v1 第四节猜想 2 和 3 归功于先行工作，分别对应固定二次及次数至少为三时的严格长度界。业务输入将 issue 69 标为 written-proof，用作等长算术反例记录。两份权重 13、长度 3 的分拆各给出乘积 36，否定该历史猜想。审核结论依据原文和冻结载体的静态对应，官方准入及内核回执由站点流程核定。",
+  "source_digest": "e1d22cf7c5cbd89afd8a1a5ae9d0c515e476717b457f43c3f6dd782f4f3fdcd0",
+  "target_id": "proposition"
+}
