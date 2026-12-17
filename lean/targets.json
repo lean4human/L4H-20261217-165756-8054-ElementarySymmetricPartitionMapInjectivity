@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-165756-8054-ElementarySymmetricPartitionMapInjectivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ef2bd1a49063fa6bf453522ead901990f63eedd83e1cff9657ac4d39c4615475",
+      "source": {
+        "revision": "e7267713605edeb4e1f1017823812e5f033e0d1c",
+        "path": "README.md",
+        "sha256": "e1d22cf7c5cbd89afd8a1a5ae9d0c515e476717b457f43c3f6dd782f4f3fdcd0",
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca",
+          "Bruce E. Sagan"
+        ],
+        "locator": "Elementary symmetric partitions, arXiv 2409.11268v3, Section 1, Conjecture 1.",
+        "prior_credit": "The four authors state this formulation. They credit the earlier work of Cristina Ballantine, George Beck and Mircea Merca, whose two related conjectures appear in Section 4 of arXiv 2408.13346v1. Lean4Human problems issue 69 records the counterexample from independent source review."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 1$ and every integer $n\\ge 0$, the map $\\operatorname{pre}_k$ is injective on the partitions of $n$ with length at least $k$. Thus, if two such partitions $\\lambda$ and $\\mu$ have the same image partition, then $\\lambda=\\mu$.",
+          "title": "Injectivity of the elementary symmetric partition map",
+          "value": "This formulation asks whether a partition of known weight is determined by all products of a fixed number of its parts with multiplicity. Formalizing the length bound makes the case where length equals degree available for direct verification."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 1$ 和每个整数 $n\\ge 0$，映射 $\\operatorname{pre}_k$ 在 $n$ 的所有长度至少为 $k$ 的分拆上是单射。也就是说，若这类分拆 $\\lambda$ 和 $\\mu$ 的像相同，则 $\\lambda=\\mu$。",
+          "title": "初等对称分拆映射的单射性",
+          "value": "这一版本询问已知权重的分拆能否由固定个数部件的全部乘积及其重数唯一确定。形式化长度下界后，可以直接核验分拆长度恰好等于次数的情形。"
+        }
+      }
+    }
+  }
 }
